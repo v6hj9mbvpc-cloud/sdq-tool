@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقياس SDQ - صحة طفلك النفسية | Elite Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3B82C4;
+    --green: #5DBE6E;
+    --black: #111111;
+    --gray: #555555;
+    --light-gray: #f5f5f5;
+    --border: #e0e0e0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #f8f8f8;
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 3px solid var(--blue);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-svg {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .company-name {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--blue);
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+
+  .company-name span {
+    color: var(--green);
+  }
+
+  .sdq-badge {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    color: var(--gray);
+    font-weight: 600;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    padding: 32px 24px 28px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span { color: var(--blue); }
+
+  .hero p {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 16px;
+  }
+
+  .source-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #EBF5FB;
+    border: 1px solid #BEE0F5;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    color: #2471A3;
+    font-weight: 600;
+  }
+
+  .source-note::before {
+    content: "🔬";
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin: 20px 16px 0;
+    background: #FFF8E1;
+    border: 1px solid #FFD54F;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    color: #7D6608;
+    line-height: 1.6;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* FORM SECTION */
+  .form-container {
+    padding: 16px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* AGE SELECTOR */
+  .age-section {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .age-section h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 14px;
+  }
+
+  .age-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .age-btn {
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: 10px;
+    padding: 10px 6px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .age-btn.active {
+    border-color: var(--blue);
+    background: #EBF5FB;
+    color: var(--blue);
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gray);
+  }
+
+  .progress-count {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: var(--blue);
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--light-gray);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  /* QUESTIONS */
+  .questions-section { display: none; }
+  .questions-section.active { display: block; }
+
+  .question-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .question-card.answered { border-color: var(--green); }
+
+  .question-number {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .question-number::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .question-text {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .answer-options {
+    display: flex;
+    gap: 8px;
+  }
+
+  .answer-btn {
+    flex: 1;
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: 10px;
+    padding: 10px 4px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .answer-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+  .answer-btn.selected-0 { border-color: var(--green); background: #EFF9F0; color: #27AE60; }
+  .answer-btn.selected-1 { border-color: var(--blue); background: #EBF5FB; color: var(--blue); }
+  .answer-btn.selected-2 { border-color: #E74C3C; background: #FDEDEC; color: #E74C3C; }
+
+  /* SUBMIT */
+  .submit-section {
+    padding: 16px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue), #2E86C1);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,196,0.3); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* RESULT */
+  #result-section {
+    display: none;
+    padding: 16px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .result-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .result-header {
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .result-header.green { background: linear-gradient(135deg, #EFF9F0, #D5F5E3); }
+  .result-header.yellow { background: linear-gradient(135deg, #FEF9E7, #FDE8A0); }
+  .result-header.red { background: linear-gradient(135deg, #FDEDEC, #F9C6C3); }
+
+  .result-icon { font-size: 3rem; margin-bottom: 10px; }
+
+  .result-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .result-header.green .result-title { color: #1E8449; }
+  .result-header.yellow .result-title { color: #9A7D0A; }
+  .result-header.red .result-title { color: #C0392B; }
+
+  .result-score {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray);
+  }
+
+  .result-body { padding: 20px 24px; }
+
+  .result-desc {
+    font-size: 0.9rem;
+    color: var(--black);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .subscores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .subscore-item {
+    background: var(--light-gray);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .subscore-label {
+    font-size: 0.72rem;
+    color: var(--gray);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .subscore-value {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--black);
+  }
+
+  .subscore-value.normal { color: #27AE60; }
+  .subscore-value.borderline { color: #E67E22; }
+  .subscore-value.abnormal { color: #E74C3C; }
+
+  /* RECOMMENDATIONS */
+  .recs-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .recs-title {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rec-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .rec-text {
+    font-size: 0.87rem;
+    color: var(--black);
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  /* SOURCE SECTION */
+  .source-card {
+    background: #EBF5FB;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border: 1px solid #BEE0F5;
+  }
+
+  .source-card h4 {
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #2471A3;
+    margin-bottom: 8px;
+  }
+
+  .source-card p {
+    font-size: 0.8rem;
+    color: #2C3E50;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  /* RETRY */
+  .retry-btn {
+    width: 100%;
+    background: var(--white);
+    color: var(--blue);
+    border: 2px solid var(--blue);
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .retry-btn:hover { background: #EBF5FB; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 24px 16px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .footer-company {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--blue);
+  }
+
+  .footer-company span { color: var(--green); }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    color: var(--black);
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 8px 14px;
+    transition: all 0.2s;
+  }
+
+  .social-link:hover { background: var(--blue); color: white; border-color: var(--blue); }
+  .social-link:hover svg path, .social-link:hover svg rect, .social-link:hover svg circle { fill: white; }
+
+  .footer-note {
+    font-size: 0.75rem;
+    color: #aaa;
+    font-weight: 600;
+  }
+/* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-card {
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-area">
+    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="15" width="55" height="12" rx="4" fill="#3B82C4"/>
+      <rect x="15" y="15" width="12" height="55" rx="4" fill="#3B82C4"/>
+      <rect x="30" y="30" width="42" height="12" rx="4" fill="#3B82C4"/>
+      <rect x="30" y="30" width="12" height="42" rx="4" fill="#3B82C4"/>
+      <rect x="58" y="18" width="12" height="70" rx="4" fill="#3B82C4"/>
+      <rect x="15" y="58" width="55" height="12" rx="4" fill="#3B82C4"/>
+      <rect x="50" y="22" width="12" height="56" rx="4" fill="#5DBE6E"/>
+      <rect x="22" y="50" width="56" height="12" rx="4" fill="#5DBE6E"/>
+    </svg>
+    <div>
+      <div class="company-name">ELITE <span>COMPANY</span></div>
+    </div>
+  </div>
+  <div class="sdq-badge">مقياس SDQ</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🧠 الصحة النفسية للطفل</div>
+  <h1>كيف صحة <span>طفلك النفسية</span>؟</h1>
+  <p>أجيبي على ٢٥ سؤالاً بصدق وستحصلين على تقرير مبني على مقياس SDQ العالمي المعتمد من منظمة الصحة العالمية</p>
+  <div class="source-note">مبني على مقياس SDQ — Robert Goodman, 1997 — معتمد لدى WHO</div>
+</div>
+
+<div class="disclaimer">
+  ⚠️ هذه أداة توعوية فقط وليست تشخيصاً طبياً — للتشخيص الدقيق يرجى مراجعة متخصص نفسي مرخص
+</div>
+
+<!-- FORM -->
+<div class="form-container">
+
+  <!-- AGE SELECTION -->
+  <div class="age-section" id="age-section">
+    <h3>🎂 اختاري عمر طفلك</h3>
+    <div class="age-options">
+      <button class="age-btn" onclick="selectAge(this, '4-10')">٤ – ١٠ سنوات</button>
+      <button class="age-btn" onclick="selectAge(this, '11-15')">١١ – ١٥ سنة</button>
+      <button class="age-btn" onclick="selectAge(this, 'teen')">فوق ١١ — تقييم ذاتي</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar-wrap hidden" id="progress-wrap">
+    <div class="progress-info">
+      <span class="progress-label">تقدمك في الاختبار</span>
+      <span class="progress-count" id="progress-text">٠ / ٢٥</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS (filled by JS) -->
+  <div id="questions-wrap"></div>
+
+</div>
+<!-- SUBMIT -->
+<div class="submit-section hidden" id="submit-section">
+  <button class="submit-btn" id="submit-btn" onclick="calculateResult()" disabled>
+    ✨ احصلي على التقرير
+  </button>
+</div>
+
+<!-- RESULT -->
+<div id="result-section"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">
+    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="15" width="55" height="12" rx="4" fill="#3B82C4"/>
+      <rect x="15" y="15" width="12" height="55" rx="4" fill="#3B82C4"/>
+      <rect x="30" y="30" width="42" height="12" rx="4" fill="#3B82C4"/>
+      <rect x="30" y="30" width="12" height="42" rx="4" fill="#3B82C4"/>
+      <rect x="58" y="18" width="12" height="70" rx="4" fill="#3B82C4"/>
+      <rect x="15" y="58" width="55" height="12" rx="4" fill="#3B82C4"/>
+      <rect x="50" y="22" width="12" height="56" rx="4" fill="#5DBE6E"/>
+      <rect x="22" y="50" width="56" height="12" rx="4" fill="#5DBE6E"/>
+    </svg>
+    <div class="footer-company">ELITE <span>COMPANY</span></div>
+  </div>
+  <div class="social-links">
+    <!-- Instagram -->
+    <a class="social-link" href="https://www.instagram.com/eliteco.kw?igsh=cDRmbG5oaGJkYmxx" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#E4405F"/>
+        <circle cx="12" cy="12" r="4.5" fill="white"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+        <circle cx="12" cy="12" r="2.8" fill="#E4405F"/>
+      </svg>
+      <span>@eliteco_kw</span>
+    </a>
+    <!-- X / Twitter -->
+    <a class="social-link" href="https://x.com/eliteco_kw?s=21" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <rect width="24" height="24" rx="4" fill="#000"/>
+        <path d="M17.5 4h2.5l-5.5 6.3L21 20h-5l-3.6-4.7L8 20H5.5l5.9-6.7L3 4h5.2l3.3 4.3L17.5 4zm-.9 14.4h1.4L7.5 5.4H6L16.6 18.4z" fill="white"/>
+      </svg>
+      <span>@eliteco_kw</span>
+    </a>
+  </div>
+  <p class="footer-note">© 2025 Elite Company — جميع الحقوق محفوظة</p>
+</div>
+<script>
+// =====================
+// SDQ Questions (Arabic translation of official SDQ — Robert Goodman 1997)
+// =====================
+const questions = [
+  // Emotional Symptoms (5)
+  { text: "يشكو طفلي من أوجاع أو آلام كالصداع أو آلام المعدة أو الغثيان", domain: "emotional", reverse: false },
+  { text: "يبدو طفلي قلقاً أو يتشبث بالكبار أو يفقد استقلاليته بسهولة", domain: "emotional", reverse: false },
+  { text: "يشعر طفلي كثيراً بعدم السعادة أو الاكتئاب أو البكاء", domain: "emotional", reverse: false },
+  { text: "يشعر طفلي بالخوف أو الفزع من مواقف جديدة ويفقد ثقته بنفسه بسهولة", domain: "emotional", reverse: false },
+  { text: "طفلي يعاني من مخاوف كثيرة وغالباً ما يبدو خائفاً", domain: "emotional", reverse: false },
+
+  // Conduct Problems (5)
+  { text: "طفلي يتغضّب كثيراً ويفقد أعصابه بسهولة", domain: "conduct", reverse: false },
+  { text: "طفلي بشكل عام يطيع أوامري ويلتزم بالقواعد", domain: "conduct", reverse: true },
+  { text: "طفلي يتشاجر مع الأطفال الآخرين ويؤذيهم", domain: "conduct", reverse: false },
+  { text: "طفلي يكذب أو يغش في الألعاب", domain: "conduct", reverse: false },
+  { text: "طفلي يسرق من البيت أو من الآخرين أو من المدرسة", domain: "conduct", reverse: false },
+
+  // Hyperactivity (5)
+  { text: "طفلي لا يستطيع الجلوس ساكناً ويتحرك ويتلوى كثيراً", domain: "hyperactivity", reverse: false },
+  { text: "طفلي مفرط الحركة ولا يستطيع البقاء هادئاً لفترة طويلة", domain: "hyperactivity", reverse: false },
+  { text: "ينتهي تركيز طفلي سريعاً وينشغل بأشياء أخرى بسهولة", domain: "hyperactivity", reverse: false },
+  { text: "طفلي يفكر قبل أن يتصرف", domain: "hyperactivity", reverse: true },
+  { text: "طفلي يكمل مهامه حتى النهاية ولديه تركيز جيد", domain: "hyperactivity", reverse: true },
+// Peer Problems (5)
+  { text: "طفلي يُفضّل اللعب وحده بدلاً من اللعب مع الأطفال الآخرين", domain: "peer", reverse: false },
+  { text: "طفلي لديه صديق مقرّب واحد على الأقل", domain: "peer", reverse: true },
+  { text: "يجد الأطفال الآخرون طفلي غير محبوب بشكل عام", domain: "peer", reverse: false },
+  { text: "طفلي يتعرض للتنمر أو الاستهزاء من قِبل الأطفال الآخرين", domain: "peer", reverse: false },
+  { text: "طفلي يتعامل أفضل مع الكبار منه مع الأطفال في عمره", domain: "peer", reverse: false },
+
+  // Prosocial (5) — not part of difficulties score
+  { text: "طفلي يُراعي مشاعر الآخرين", domain: "prosocial", reverse: false },
+  { text: "طفلي يشارك الآخرين بسهولة مثل الألعاب والأقلام والطعام", domain: "prosocial", reverse: false },
+  { text: "طفلي يساعد الآخرين عندما يتألمون أو يحزنون أو يمرضون", domain: "prosocial", reverse: false },
+  { text: "طفلي يُقدّم التهاني للآخرين ويتعاطف معهم", domain: "prosocial", reverse: false },
+  { text: "طفلي مُهتم برعاية الآخرين", domain: "prosocial", reverse: false },
+];
+
+const answers = new Array(25).fill(null);
+let selectedAge = null;
+
+function selectAge(btn, age) {
+  selectedAge = age;
+  document.querySelectorAll('.age-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('progress-wrap').classList.remove('hidden');
+  document.getElementById('submit-section').classList.remove('hidden');
+  renderQuestions();
+}
+
+function renderQuestions() {
+  const wrap = document.getElementById('questions-wrap');
+  wrap.innerHTML = '';
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card' + (answers[i] !== null ? ' answered' : '');
+    card.id = 'q-' + i;
+    card.style.animationDelay = (i * 0.04) + 's';
+const domainLabel = { emotional: '🫀 العواطف', conduct: '⚡ السلوك', hyperactivity: '🌀 النشاط والتركيز', peer: '👫 العلاقات', prosocial: '💚 السلوك الإيجابي' }[q.domain];
+
+    card.innerHTML = `
+      <div class="question-number">${domainLabel} · السؤال ${toArabicNum(i+1)}</div>
+      <div class="question-text">${q.text}</div>
+      <div class="answer-options">
+        ${['لا', 'أحياناً', 'نعم'].map((label, val) => `
+          <button class="answer-btn ${answers[i] === val ? 'selected-'+val : ''}"
+            onclick="selectAnswer(${i}, ${val}, this)">
+            ${label}
+          </button>
+        `).join('')}
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+  updateProgress();
+}
+
+function selectAnswer(qIndex, val, btn) {
+  answers[qIndex] = val;
+  const card = document.getElementById('q-' + qIndex);
+  card.classList.add('answered');
+  card.querySelectorAll('.answer-btn').forEach((b, i) => {
+    b.className = 'answer-btn' + (i === val ? ' selected-' + val : '');
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  const pct = (answered / 25) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = toArabicNum(answered) + ' / ٢٥';
+  document.getElementById('submit-btn').disabled = answered < 25;
+}
+
+function toArabicNum(n) {
+  return n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+function getScore(domain) {
+  const indices = questions.reduce((acc, q, i) => q.domain === domain ? [...acc, i] : acc, []);
+  return indices.reduce((sum, i) => {
+    const raw = answers[i];
+    const val = questions[i].reverse ? (2 - raw) : raw;
+    return sum + val;
+  }, 0);
+}function calculateResult() {
+  const emotional = getScore('emotional');
+  const conduct = getScore('conduct');
+  const hyperactivity = getScore('hyperactivity');
+  const peer = getScore('peer');
+  const prosocial = getScore('prosocial');
+  const total = emotional + conduct + hyperactivity + peer;
+
+  // SDQ thresholds (parent/teacher version, ages 4-15)
+  let level, color, icon, title, desc, recs;
+
+  if (total <= 13) {
+    level = 'normal'; color = 'green'; icon = '✅';
+    title = 'صحة نفسية جيدة';
+    desc = 'نتيجة طفلك تقع ضمن النطاق الطبيعي وفق مقياس SDQ. هذا لا يعني غياب التحديات، لكنه يشير إلى أن مشاعره وسلوكياته ضمن الحدود المتوقعة لعمره.';
+    recs = [
+      'استمري في توفير بيئة عاطفية دافئة وآمنة',
+      'حافظي على الحوار اليومي المفتوح معه',
+      'عززي جانب القوة لديه — الذي ظهر في أسئلة السلوك الإيجابي',
+      'أجري تقييماً دورياً كل ٦ أشهر لمتابعة نموه',
+    ];
+  } else if (total <= 19) {
+    level = 'borderline'; color = 'yellow'; icon = '⚠️';
+    title = 'يحتاج انتباهاً إضافياً';
+    desc = 'نتيجة طفلك في النطاق الحدّي وفق مقياس SDQ، مما يعني وجود بعض المؤشرات التي تستحق المتابعة والاهتمام دون أن تكون بالضرورة مشكلة.';
+    recs = [
+      'ابدئي بالتحدث معه بشكل منتظم عن مشاعره',
+      'تواصلي مع معلمته في المدرسة لمعرفة ملاحظاتهم',
+      'استشيري أخصائياً اجتماعياً أو مرشداً تربوياً',
+      'راقبي السلوكيات المحددة التي ظهرت في النتائج',
+    ];
+  } else {
+    level = 'abnormal'; color = 'red'; icon = '🔴';
+    title = 'يُنصح بزيارة متخصص';
+    desc = 'نتيجة طفلك تشير إلى صعوبات ملحوظة وفق مقياس SDQ. هذا لا يعني حكماً قاطعاً، لكنه مؤشر مهم يستوجب تقييماً من متخصص نفسي متدرب للأطفال.';
+    recs = [
+      'راجعي طبيب الأطفال أو طبيباً نفسياً للأطفال في أقرب وقت',
+      'لا تتجاهلي هذه النتيجة أو تنتظري "حتى يكبر"',
+      'تذكري: التدخل المبكر يُحدث فرقاً حقيقياً',
+      'احرصي على أن يشعر طفلك بالأمان أثناء طلب المساعدة',
+    ];
+  }  // subscore ratings
+  const rate = (score, thresholds) => {
+    if (score <= thresholds[0]) return 'normal';
+    if (score <= thresholds[1]) return 'borderline';
+    return 'abnormal';
+  };
+
+  const subRatings = {
+    emotional: rate(emotional, [3, 5]),
+    conduct: rate(conduct, [2, 3]),
+    hyperactivity: rate(hyperactivity, [5, 7]),
+    peer: rate(peer, [2, 4]),
+  };
+
+  const ratingLabel = r => ({ normal: 'طبيعي', borderline: 'حدّي', abnormal: 'يحتاج متابعة' })[r];
+
+  // Render
+  document.getElementById('result-section').style.display = 'block';
+  document.getElementById('result-section').innerHTML = `
+    <div class="result-card">
+      <div class="result-header ${color}">
+        <div class="result-icon">${icon}</div>
+        <div class="result-title">${title}</div>
+        <div class="result-score">المجموع الكلي: ${toArabicNum(total)} / ٤٠</div>
+      </div>
+      <div class="result-body">
+        <p class="result-desc">${desc}</p>
+        <div class="subscores">
+          <div class="subscore-item">
+            <div class="subscore-label">🫀 العواطف</div>
+            <div class="subscore-value ${subRatings.emotional}">${ratingLabel(subRatings.emotional)}</div>
+          </div>
+          <div class="subscore-item">
+            <div class="subscore-label">⚡ السلوك</div>
+            <div class="subscore-value ${subRatings.conduct}">${ratingLabel(subRatings.conduct)}</div>
+          </div>
+          <div class="subscore-item">
+            <div class="subscore-label">🌀 النشاط / التركيز</div>
+            <div class="subscore-value ${subRatings.hyperactivity}">${ratingLabel(subRatings.hyperactivity)}</div>
+          </div>
+          <div class="subscore-item">
+            <div class="subscore-label">👫 العلاقات</div>
+            <div class="subscore-value ${subRatings.peer}">${ratingLabel(subRatings.peer)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recs-card">
+      <div class="recs-title">💡 التوصيات</div>
+      ${recs.map(r => `<div class="rec-item"><div class="rec-dot"></div><div class="rec-text">${r}</div></div>`).join('')}
+    </div>
+
+    <div class="source-card">
+      <h4>📚 مصدر هذا المقياس</h4>
+      <p>مقياس SDQ — Strengths and Difficulties Questionnaire<br>
+      الباحث: Robert Goodman — عام ١٩٩٧<br>
+      مُستخدَم في أبحاث منظمة الصحة العالمية (WHO) وأكثر من ٤٠ دولة<br>
+      هذه الأداة توعوية — للتشخيص الدقيق راجعي متخصصاً نفسياً مرخصاً</p>
+    </div>
+
+    <button class="retry-btn" onclick="resetTool()">🔄 أعيدي الاختبار</button>
+  `;
+
+  document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+  document.querySelector('.form-container').classList.add('hidden');
+  document.getElementById('submit-section').classList.add('hidden');
+  document.getElementById('progress-wrap').classList.add('hidden');
+}
+
+function resetTool() {
+  answers.fill(null);
+  selectedAge = null;
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('result-section').innerHTML = '';
+  document.querySelector('.form-container').classList.remove('hidden');
+  document.getElementById('progress-wrap').classList.add('hidden');
+  document.getElementById('submit-section').classList.add('hidden');
+  document.getElementById('questions-wrap').innerHTML = '';
+  document.querySelectorAll('.age-btn').forEach(b => b.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
